@@ -7,7 +7,8 @@
   "observability": { "enabled": true },
 
   // Every day at 07:00 UTC.
-  "triggers": { "crons": ["0 7 * * *"] },
+  // TEST: runs once today at 11:30 UTC. After the test post, change this back to "0 7 * * *" and deploy again.
+  "triggers": { "crons": ["30 11 * * *"] },
 
   "containers": [
     {
@@ -24,7 +25,7 @@
   "vars": {
     // "false" = build the post, upload the slides, check the slide addresses, but post NOTHING to Instagram.
     // Change to "true" and deploy again to start posting for real.
-    "PUBLISH": "false",
+    "PUBLISH": "true",
     // The public (r2.dev) address of the slides bucket, no trailing slash. Fill this in.
     "PUBLIC_BASE_URL": "https://pub-159ad5ff4b574d6e9adf82e8695fb0ce.r2.dev",
     "R2_DATA_BUCKET": "trumps-data",
