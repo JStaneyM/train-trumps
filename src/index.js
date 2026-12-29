@@ -28,6 +28,14 @@ export class TrumpsJob extends DurableObject {
       for (const name of PASS_ON) {
         if (this.env[name]) env[name] = String(this.env[name]);
       }
+      // Names only, never values. Stop here with a clear message if a secret did not reach the Worker.
+      const need = ["R2_ENDPOINT", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "PUBLIC_BASE_URL"];
+      if (env.PUBLISH === "true") need.push("IG_USER_ID", "IG_ACCESS_TOKEN");
+      const missing = need.filter((name) => !env[name]);
+      console.log(`settings the Worker can see: ${Object.keys(env).join(", ") || "none"}`);
+      if (missing.length) {
+        throw new Error(`not starting the container: these are not set on the Worker (Settings > Variables and Secrets, runtime section): ${missing.join(", ")}`);
+      }
       console.log(`starting the daily container (scheduled ${label}, PUBLISH=${env.PUBLISH || "unset"})`);
       await container.start({
         image: container.images.base,
