@@ -1,0 +1,5 @@
+# What the Cloudflare container installs (see Dockerfile): the job's packages plus the R2 (S3-compatible) client.
+Pillow>=10.1
+PyYAML>=6.0
+requests>=2.31
+boto3>=1.36

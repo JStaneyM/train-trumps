@@ -1,0 +1,8 @@
+{
+  "name": "train-trumps",
+  "private": true,
+  "description": "Cloudflare Worker that starts the daily Train Trumps container (see README, 'Running it on Cloudflare')",
+  "devDependencies": {
+    "wrangler": "^4.136.0"
+  }
+}

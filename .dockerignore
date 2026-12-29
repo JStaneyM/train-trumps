@@ -1,0 +1,12 @@
+# Keep secrets, data and local tooling out of the image. Only config.yaml, assets/ and trumps/ are copied anyway.
+.env
+.git
+.venv
+data_real
+output
+node_modules
+.wrangler
+tests
+scripts
+deploy
+**/__pycache__

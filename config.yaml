@@ -1,0 +1,86 @@
+# ---------------------------------------------------------------------------
+# Train Trumps - Instagram automation config
+# Everything a non-developer would want to tweak lives here.
+# ---------------------------------------------------------------------------
+
+brand:
+  name: "TRAIN TRUMPS"
+  cta: "Collect the full set - link in bio."
+  colors:
+    bg_top: "#10264a"
+    bg_bottom: "#050b18"
+    panel: "#16305c"
+    accent: "#ffb703"
+    text: "#f5f7fa"
+    muted: "#9db2cc"
+    good: "#2ecc71"
+    bad: "#e74c3c"
+
+paths:                       # relative to this file
+  data: data_real/trains.csv # built by scripts/import_battle_of_trains.py.  image columns in the CSV are relative to the CSV's folder
+  output: output
+
+# Round-robin schedule: one post a day. `start` gets the first entry of `order`, the next day the second, and so on;
+# after the last entry it starts again from the top. A type may appear more than once (here: card twice per cycle).
+# Types: card | top_list | record | anniversary | poll | higher_lower
+rotation:
+  start: 2026-12-08
+  order: [card, anniversary, top_list, card, record, poll, higher_lower]
+
+# Regions used for Top-N / record lists ("Fastest trains in Europe"). The catalogue does not cover the whole world,
+# so there are no "in the world" lists: every list is about one of these regions or a single country.
+# Countries not listed here (Morocco, Israel, Turkey, the Caucasus, Kazakhstan...) still get their own country lists.
+regions:
+  Europe: [Albania, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia,
+           Finland, France, Germany, Greece, Hungary, Ireland, Italy, Kosovo, Latvia, Lithuania, Luxembourg, Moldova,
+           Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Russia, Serbia, Slovakia,
+           Slovenia, Spain, Sweden, Switzerland, Ukraine, United Kingdom]
+
+# If the planned type cannot be built (e.g. no anniversaries this year),
+# try these in order.
+fallback: [card, top_list, record, poll, higher_lower]
+
+top_list:
+  size: 5            # how many rows in the list
+  min_entries: 5     # a list is only offered if at least this many trains qualify
+
+record:
+  min_entries: 2     # need a runner-up to compare against
+
+anniversary:
+  min_age: 10
+  step: 5            # "turns N" only when N is a multiple of this
+  milestones: [100, 50, 25, 10]   # these ages are preferred over other multiples
+
+higher_lower:
+  metrics: [speed_kmh, power_kw, tractive_effort_kn, weight_t, length_m]
+  min_gap_pct: 10    # avoid near-ties so there is a clear answer
+
+# Don't reuse the same card / list / pair for this many days.
+cooldown_days:
+  card: 365
+  top_list: 60
+  record: 90
+  anniversary: 300
+  poll: 120
+  higher_lower: 30
+
+# Label overrides when a country name is used inside a sentence ("in the USA").
+country_display:
+  USA: "the USA"
+  Netherlands: "the Netherlands"
+  United Kingdom: "the United Kingdom"
+
+# Eras used for "built before 1950" style lists and records.
+eras:
+  - { label: "before 1950", max: 1949 }
+  - { label: "1950-1989", min: 1950, max: 1989 }
+  - { label: "1990 or later", min: 1990 }
+
+hashtags:
+  base: ["#trumpcards", "#traincards", "#trains", "#railway", "#trainspotting", "#cardgame", "#collectibles"]
+  countries:
+    Germany: ["#deutschebahn", "#eisenbahn"]
+    USA: ["#railroad", "#unionpacific"]
+    Netherlands: ["#ns", "#spoorwegen"]
+  max_tags: 20       # Instagram allows 30; fewer looks cleaner
