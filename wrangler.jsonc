@@ -7,8 +7,8 @@
   "observability": { "enabled": true },
 
   // Every day at 07:00 UTC.
-  // TEST: runs once today at 16:03 UTC. After the test post, change this back to "0 7 * * *" and deploy again.
-  "triggers": { "crons": ["3 16 * * *"] },
+  // TEST: runs once today at 12:03 UTC. After the test post, change this back to "0 7 * * *" and deploy again.
+  "triggers": { "crons": ["3 12 * * *"] },
 
   "containers": [
     {
